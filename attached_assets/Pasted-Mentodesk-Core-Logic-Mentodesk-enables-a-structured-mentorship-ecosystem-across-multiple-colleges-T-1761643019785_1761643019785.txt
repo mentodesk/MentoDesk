@@ -1,0 +1,229 @@
+Mentodesk Core Logic
+Mentodesk enables a structured mentorship ecosystem across multiple colleges. The platform allows Super Admins to manage colleges and their respective administrators. College Admins manage mentors and mentees, assign tasks, and track performance through programs and 1-to-1 mentorship.
+Performance is calculated for each stakeholder based on completed tasks, and aggregated upwards at each role level.
+Performance Calculation Logic
+Mentee Performance
+Performance (%) = (Completed Tasks / Total Tasks) × 100
+Mentor Performance
+Performance (%) = Average of all assigned mentees’ performance
+College Admin Performance
+Performance (%) = Average of all mentors’ performance within the college
+Mentodesk (Super Admin) Global Performance
+Performance (%) = Average of all colleges’ performance
+
+Role-Based Pages Overview
+Super Admin Role
+The Super Admin manages the overall platform and has access to global level insights and configuration. Super Admin credentials are predefined and stored in the Mentodesk database (ID, Name, Username, Password, Contact Details).
+Dashboard Overview
+Overview summary
+Total Colleges
+Global Performance
+Total Mentors
+Total Mentees
+College Performance Distribution (Bar Chart)
+Example: Average of 78% across colleges
+System-wide Completion Trends
+Task completion across all colleges
+Completed vs Assigned comparison graph
+Filters: Current Week / Current Month (with labels)
+College Performance Table
+College Name
+Total Admins
+Total Mentors
+Total Mentees
+Total Tasks
+Completed / Assigned (e.g., 200/250)
+Performance (%)
+Performance Summary Categories
+Excellent Performers – Colleges with ≥ 80% completion
+Good Performers – Colleges with 70–79% completion
+Needs Attention – Colleges with < 70% completion
+Colleges Menu
+Add College (Popup form)
+College Logo
+College Name
+College Code
+Number of College Admins
+College Mentors
+College Mentees
+Status (Active / Inactive)
+Add Admin and his Details
+Organization ID, Name, Username, Password, Contact Details
+College List (Table View)
+Logo
+Name
+Code
+Admin Count
+Mentor Count
+Mentee Count
+Status
+College Details Page (Admin Information)
+Edit option which open popup and edit it
+Reports Menu
+Global Performance Report (Last 1 Year) by weekly and monthly)
+Weekly College Performance Rankings
+Includes:
+College Name
+Total Admins
+Total Mentors
+Total Mentees
+Total Tasks
+Completed / Assigned
+Calculated Performance (%)
+Settings
+Super Admin password update
+Edit college details
+
+College Admin Role
+The College Admin manages mentors, mentees, batches, and programs within a specific college. They are responsible for performance tracking, task assignment, and college-level reporting.
+Dashboard Overview
+Performance summary for both Programs and 1-to-1
+Total Mentors
+Total Mentees
+Mentee Task Progress (Completed / Assigned, e.g., 200/250)
+Overall College Performance (%) based on mentor averages
+Task Distribution
+Visual representation of all tasks by status (To Do, Blocked, In Progress, Review, Completed)
+Displayed as a pie chart
+Completion Trends
+Comparison graph for task progress (Completed vs Assigned)
+Filter options: Current Week / Current Month (with labels)
+Task Management Table
+Display all mentee tasks based on filters
+Program / 1-to-1
+Mentor
+Mentee
+Admin can view mentee lists under each mentor or individually
+Top Performers
+Top 5 Performing Mentors
+Top 5 Performing Mentees
+Mentor Management
+Batch creation and assignment interface
+Add mentors via Excel (Bulk) or individually
+Mentor profile details: Organization ID, Name, Username, Password, Role, Department, Experience
+Batch cards display progress and performance
+Mentee Management
+Create mentee batches with start and expiry dates
+Add mentees via Excel (Bulk) or individually
+Collect mentee details: Organization ID, Department, Role, Batch, Name, Username, Password, Experience
+Performance overview available within each mentee profile
+Programs Management
+Create and configure programs
+Program Name, Description, Start/End Date
+Assign Mentors (Single/Multi-select)
+Assign Mentees (Single/Multi-select or Select All)
+Program card view with progress indicator
+Detailed view showing mentee-level task distribution and performance
+Task Board (Program Level)
+Jira-style board for Programs
+Admin can create tasks and assign them to one or multiple mentees
+All created tasks default to "To Do" status
+Supports attachments and mentor/mentee assignment
+1-to-1 Management
+Direct mentor-to-mentee pairing
+Dedicated task board for each 1-to-1
+Reports
+Last 1-year report
+Monthly and weekly breakdowns
+Mentor and mentee performance from Programs and 1-to-1
+Settings
+Manage and update college information
+
+Mentor Role
+Mentors are responsible for guiding assigned mentees, monitoring their progress, and managing task-related activities within both Programs and 1-to-1 mentorship structures.
+Dashboard Overview
+Performance summary (Programs and 1-to-1)
+Total Assigned Mentees
+Task Status Overview
+All tasks in To Do
+All tasks in Blocked
+All tasks In Progress
+All tasks In Review
+All tasks Completed (e.g., 200/250)
+Overall Mentor Performance (%) based on assigned mentees
+Task Distribution
+Visual task distribution across all mentees
+Represented in a pie chart
+Categorized by: To Do, Blocked, In Progress, Review, Completed
+Completion Trends
+Graph showing comparison of completed vs assigned tasks
+Filters available for Current Week / Current Month (with labels)
+Task Management Table
+Complete view of mentee-level tasks
+Filters available by:
+Mentee
+Task Status
+Program / 1-to-1
+Enables mentor to track individual and batch progress
+Top Performing Mentees
+List of top 5 performing mentees based on performance percentage
+My Tasks (Mentor Personal Task Board)
+Mentors can maintain personal tasks
+Managed through a dedicated task board
+My Mentees
+View all assigned mentees in table format
+Displays performance, task counts, and status
+Clicking a mentee opens a detailed performance page
+Includes a dedicated 1-to-1 task board for mentor-mentee pair
+Program Access
+Mentor can access Programs assigned by the College Admin
+Program card displays:
+Program details
+Progress indicator
+Inside the Program:
+Mentee-level task status overview
+Detailed view for each mentee
+Task Board (Program Level)
+Jira-style task board
+Mentors can create new tasks for mentees
+Supports both single and multi-mentee task assignment
+Newly created tasks appear in "To Do"
+Changes are reflected across College Admin dashboards and performance reports
+Settings
+Manage mentor credentials
+Update username or password
+View assigned mentee details
+
+Mentee Role
+Mentees are the end-users of the mentorship platform, responsible for completing assigned tasks within Programs and 1-to-1 mentorship engagements.
+Dashboard Overview
+Performance summary (Programs and 1-to-1)
+Task Status Overview
+All tasks in To Do
+All tasks in Blocked
+All tasks In Progress
+All tasks In Review
+All tasks Completed
+Overall Performance (%) using the mentee formula
+Task Distribution
+Pie chart representation of all mentee-specific tasks by status
+Completion Trends
+Graph showing task completion vs assigned tasks
+Filters available for Current Week / Current Month (with labels)
+Task Management Table
+Displays all mentee tasks based on:
+Program / 1-to-1
+Task Status
+Ability to view individual progress or program-specific performance
+My Tasks (Personal Task Board)
+Mentee can manage personal tasks
+Dedicated task board for self-tracking
+My Mentor / 1-to-1
+Displays list of mentors assigned to the mentee
+Clicking a mentor shows the 1-to-1 task board
+Mentee can view performance and task-level interaction
+Program Access
+Mentee can view programs they are enrolled in
+Each program card shows:
+Program details
+Progress indicator
+Inside the Program view:
+Task status overview
+Mentee’s detailed performance breakdown
+Task Board (Program Level)
+Task board view similar to Jira
+All new tasks assigned by mentor or admin appear in "To Do"
+Supports status transitions throughout the workflow
+Settings
+Manage profile and credentials (username and password)
+

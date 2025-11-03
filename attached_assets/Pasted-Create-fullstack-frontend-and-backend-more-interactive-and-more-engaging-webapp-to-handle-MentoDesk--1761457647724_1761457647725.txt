@@ -1,0 +1,113 @@
+Create fullstack frontend and backend more interactive and more engaging webapp to handle MentoDesk that bridges mentors and mentees and lets organizations track assignments, participation and outcomes. 
+3.1 System Flow
+Setup Phase
+
+
+Create database: mentodesk_db
+
+
+Initialize default super admin account
+
+
+Access via domain.com/superadmin
+
+
+Super Admin Phase
+
+
+Login → Create College → Assign College Admins
+
+
+URL: domain.com/<college-name>/admin
+All college details in dashboard menu in sidebar
+Settings in sidebar
+Dashboard all college and organzation, with can view analytics dashboards for each and everything :
+
+
+Total orgnziation, which one perofrmanig wellm what is the progress. All good or not all thing , overall college which college perofroma well, Inside college we see this
+Total Mentors and Total mentees
+Total tasks created/completed
+Total task blocked, if the click it should show mentee name with that tasks
+Remarks to mentors
+Remarks to mentee
+
+
+Program completion %
+
+
+Mentor and Mentee efficiency
+
+
+College Admin Phase
+
+
+Login → Admin Dashboard
+Admin dashboard - sidebar
+Sidebar - dashboard menu
+Sidebar - mentors menu
+Sidebar - mentees menu
+Sidebar - program menu
+Side bar - settings menu
+dashboard menu - Dashboard its own college only can view analytics dashboards for each and everything :
+
+
+College needs its goal amnd tracking are aligned and going fine, then can track using these below you also can suggest anything important is missed.
+Total Mentors and Total mentees
+Total tasks created/completed
+Total task blocked, if the click it should show mentee name with that tasks
+Remarks to mentors
+Remarks to mentee
+
+
+Program completion %
+
+
+Mentor and Mentee efficiency 
+mentors menu - create batches - bulk upload/ single create mentors with name, role, username, password
+mente menu - create batches - bulk upload/ single create mentee with name, role, username, password
+program menu - create program - assign mentors from mentors menu batches - assign bulk or single mentees, select template like sprint now, future different template we can create and save or publish.
+Settings menu - modify college details
+
+
+
+Mentor Phase
+
+
+Login → Mentor dashboard 
+Mentor dashboard - Sidebar
+Sidebar - dashboard menu
+Sidebar - program menu
+Side bar - settings menu
+dashboard menu - mentee performance like - overal mentees, overall task assigned, overall task completed, pending task, blocker task with graph visual performance and mentor performance with graph visual, dashboard menu - mentee performance like - overall task assigned, overall task completed, pending task, blocker task with graph visual performance, when they each card, it should display those mentees. Then if they click mentee, it will navigate their profile specific place.
+ program menu - program cards
+program menu - task button - jira board task creation, rich text editor also attach image files, all, exactly, priority and deadline,  bulk assignees to mentees or single assign, created task will push into mentees todo column   
+Program cards - mentees list table - assigned task count, todo, inprogress, block, review, completed task count - click mentees
+click mentees - mentees profile with jira sprint board has todo, inprogress, block, review, completed status columns  - he can track and manage tasks 
+Update task status → To Do → In Progress → Review → Completed
+Track each mentee’s progress and performance
+Settings menu - manage his details
+
+
+Mentee Phase
+
+
+Login → Mentee dashboard 
+Mentee dashboard - Sidebar
+
+
+Sidebar - dashboard menu
+Sidebar - program menu
+Side bar - settings menu
+dashboard menu - mentee performance like - overall task assigned, overall task completed, pending task, blocker task with graph visual performance
+ program menu - program cards
+program menu - task button - jira board task creation, rich text editor also attach image files, all, exactly, priority and deadline,  or single assign mentee himself/hisself, created task will push into his/her todo column, then can manage.   
+assigned task count, todo, inprogress, block, review, completed task count - click mentees
+program cards - mentees profile with jira sprint board has todo, inprogress, block, review, completed status columns  - he can track and manage tasks 
+
+
+Update task status → To Do → In Progress → Review → Completed
+Settings menu - manage his details
+
+
+
+

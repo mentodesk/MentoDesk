@@ -1,0 +1,355 @@
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Plus, Users, GraduationCap, TrendingUp } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+
+export default function BatchManagement() {
+  const [isCreateMentorBatchOpen, setIsCreateMentorBatchOpen] = useState(false);
+  const [isCreateMenteeBatchOpen, setIsCreateMenteeBatchOpen] = useState(false);
+  const [isAssignMentorsOpen, setIsAssignMentorsOpen] = useState(false);
+  const [selectedBatch, setSelectedBatch] = useState<any>(null);
+
+  //todo: remove mock functionality - Mentor batches
+  const mockMentorBatches = [
+    { id: '1', name: 'Senior Mentors 2024', mentors: 15, activeMentees: 120, completionRate: 85, status: 'active' },
+    { id: '2', name: 'Junior Mentors 2024', mentors: 10, activeMentees: 80, completionRate: 78, status: 'active' },
+    { id: '3', name: 'Tech Specialists', mentors: 8, activeMentees: 64, completionRate: 92, status: 'active' },
+  ];
+
+  //todo: remove mock functionality - Mentee batches  
+  const mockMenteeBatches = [
+    { id: '1', name: 'Batch 2024-A', year: '2024', mentees: 1250, assignedMentors: 25, completionRate: 72, status: 'active' },
+    { id: '2', name: 'Batch 2024-B', year: '2024', mentees: 980, assignedMentors: 20, completionRate: 68, status: 'active' },
+    { id: '3', name: 'Batch 2025-A', year: '2025', mentees: 1520, assignedMentors: 30, completionRate: 65, status: 'active' },
+  ];
+
+  //todo: remove mock functionality
+  const mockAvailableMentors = [
+    { id: '1', name: 'Dr. Sarah Johnson', currentMentees: 8 },
+    { id: '2', name: 'Prof. Michael Brown', currentMentees: 6 },
+    { id: '3', name: 'Dr. Emily Davis', currentMentees: 10 },
+    { id: '4', name: 'Prof. David Wilson', currentMentees: 7 },
+  ];
+
+  const [selectedMentors, setSelectedMentors] = useState<string[]>([]);
+
+  const handleAssignMentors = (batch: any) => {
+    setSelectedBatch(batch);
+    setIsAssignMentorsOpen(true);
+  };
+
+  const toggleMentorSelection = (mentorId: string) => {
+    setSelectedMentors(prev =>
+      prev.includes(mentorId)
+        ? prev.filter(id => id !== mentorId)
+        : [...prev, mentorId]
+    );
+  };
+
+  const selectAllMentors = () => {
+    if (selectedMentors.length === mockAvailableMentors.length) {
+      setSelectedMentors([]);
+    } else {
+      setSelectedMentors(mockAvailableMentors.map(m => m.id));
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold">Batch Management</h1>
+          <p className="text-muted-foreground mt-1">Create and manage mentor and mentee batches</p>
+        </div>
+      </div>
+
+      <Tabs defaultValue="mentee-batches" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 max-w-md">
+          <TabsTrigger value="mentee-batches" data-testid="tab-mentee-batches">
+            <Users className="h-4 w-4 mr-2" />
+            Mentee Batches
+          </TabsTrigger>
+          <TabsTrigger value="mentor-batches" data-testid="tab-mentor-batches">
+            <GraduationCap className="h-4 w-4 mr-2" />
+            Mentor Batches
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="mentee-batches" className="space-y-6 mt-6">
+          <div className="flex justify-end">
+            <Button onClick={() => setIsCreateMenteeBatchOpen(true)} data-testid="button-create-mentee-batch">
+              <Plus className="h-4 w-4 mr-2" />
+              Create Mentee Batch
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {mockMenteeBatches.map(batch => (
+              <Card key={batch.id} className="hover-elevate">
+                <CardHeader>
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <CardTitle className="text-lg">{batch.name}</CardTitle>
+                      <p className="text-sm text-muted-foreground mt-1">Year {batch.year}</p>
+                    </div>
+                    <Badge variant={batch.status === 'active' ? 'default' : 'secondary'}>
+                      {batch.status}
+                    </Badge>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Mentees</span>
+                      <span className="font-medium">{batch.mentees}</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Assigned Mentors</span>
+                      <span className="font-medium">{batch.assignedMentors}</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Completion Rate</span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium">{batch.completionRate}%</span>
+                        <TrendingUp className="h-4 w-4 text-primary" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="pt-2 space-y-2">
+                    <Button 
+                      variant="outline" 
+                      className="w-full" 
+                      size="sm"
+                      onClick={() => handleAssignMentors(batch)}
+                      data-testid={`button-assign-mentors-${batch.id}`}
+                    >
+                      Assign Mentors
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      className="w-full" 
+                      size="sm"
+                      onClick={() => console.log('View performance:', batch.name)}
+                      data-testid={`button-view-performance-${batch.id}`}
+                    >
+                      View Performance
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="mentor-batches" className="space-y-6 mt-6">
+          <div className="flex justify-end">
+            <Button onClick={() => setIsCreateMentorBatchOpen(true)} data-testid="button-create-mentor-batch">
+              <Plus className="h-4 w-4 mr-2" />
+              Create Mentor Batch
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {mockMentorBatches.map(batch => (
+              <Card key={batch.id} className="hover-elevate">
+                <CardHeader>
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <CardTitle className="text-lg">{batch.name}</CardTitle>
+                    </div>
+                    <Badge variant={batch.status === 'active' ? 'default' : 'secondary'}>
+                      {batch.status}
+                    </Badge>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Mentors</span>
+                      <span className="font-medium">{batch.mentors}</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Active Mentees</span>
+                      <span className="font-medium">{batch.activeMentees}</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Completion Rate</span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium">{batch.completionRate}%</span>
+                        <TrendingUp className="h-4 w-4 text-primary" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="pt-2">
+                    <Button 
+                      variant="ghost" 
+                      className="w-full" 
+                      size="sm"
+                      onClick={() => console.log('View details:', batch.name)}
+                      data-testid={`button-view-mentor-batch-${batch.id}`}
+                    >
+                      View Details
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
+      </Tabs>
+
+      {/* Create Mentor Batch Dialog */}
+      <Dialog open={isCreateMentorBatchOpen} onOpenChange={setIsCreateMentorBatchOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Create Mentor Batch</DialogTitle>
+            <DialogDescription>Group mentors into a batch for organized management</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="mentor-batch-name">Batch Name</Label>
+              <Input id="mentor-batch-name" placeholder="e.g., Senior Mentors 2025" data-testid="input-mentor-batch-name" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="mentor-description">Description</Label>
+              <Input id="mentor-description" placeholder="Batch description" data-testid="input-mentor-description" />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsCreateMentorBatchOpen(false)}>Cancel</Button>
+            <Button onClick={() => { console.log('Mentor batch created'); setIsCreateMentorBatchOpen(false); }} data-testid="button-submit-mentor-batch">
+              Create Batch
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Mentee Batch Dialog */}
+      <Dialog open={isCreateMenteeBatchOpen} onOpenChange={setIsCreateMenteeBatchOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Create Mentee Batch</DialogTitle>
+            <DialogDescription>Create a new batch for organizing mentees</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="mentee-batch-name">Batch Name</Label>
+              <Input id="mentee-batch-name" placeholder="e.g., Batch 2025-A" data-testid="input-mentee-batch-name" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="year">Year</Label>
+              <Input id="year" placeholder="e.g., 2025" data-testid="input-year" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="semester">Semester</Label>
+              <Select>
+                <SelectTrigger id="semester" data-testid="select-semester">
+                  <SelectValue placeholder="Select semester" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="spring">Spring</SelectItem>
+                  <SelectItem value="fall">Fall</SelectItem>
+                  <SelectItem value="summer">Summer</SelectItem>
+                  <SelectItem value="winter">Winter</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsCreateMenteeBatchOpen(false)}>Cancel</Button>
+            <Button onClick={() => { console.log('Mentee batch created'); setIsCreateMenteeBatchOpen(false); }} data-testid="button-submit-mentee-batch">
+              Create Batch
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Assign Mentors Dialog */}
+      <Dialog open={isAssignMentorsOpen} onOpenChange={setIsAssignMentorsOpen}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Assign Mentors to {selectedBatch?.name}</DialogTitle>
+            <DialogDescription>
+              Select mentors to assign to this batch (multi-select, single select, or select all)
+            </DialogDescription>
+          </DialogHeader>
+          <div className="py-4">
+            <div className="flex items-center justify-between mb-4">
+              <Label>Available Mentors ({mockAvailableMentors.length})</Label>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={selectAllMentors}
+                data-testid="button-select-all-mentors"
+              >
+                {selectedMentors.length === mockAvailableMentors.length ? 'Deselect All' : 'Select All'}
+              </Button>
+            </div>
+            <div className="space-y-3 max-h-[300px] overflow-y-auto">
+              {mockAvailableMentors.map((mentor) => (
+                <div
+                  key={mentor.id}
+                  className="flex items-center space-x-3 p-3 rounded-md hover-elevate"
+                  data-testid={`mentor-option-${mentor.id}`}
+                >
+                  <Checkbox
+                    id={`mentor-${mentor.id}`}
+                    checked={selectedMentors.includes(mentor.id)}
+                    onCheckedChange={() => toggleMentorSelection(mentor.id)}
+                  />
+                  <label
+                    htmlFor={`mentor-${mentor.id}`}
+                    className="flex-1 text-sm font-medium cursor-pointer"
+                  >
+                    {mentor.name}
+                  </label>
+                  <span className="text-xs text-muted-foreground">
+                    {mentor.currentMentees} mentees
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 text-sm text-muted-foreground">
+              Selected: {selectedMentors.length} mentor(s)
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => {
+              setIsAssignMentorsOpen(false);
+              setSelectedMentors([]);
+            }}>
+              Cancel
+            </Button>
+            <Button onClick={() => {
+              console.log('Assigned mentors:', selectedMentors);
+              setIsAssignMentorsOpen(false);
+              setSelectedMentors([]);
+            }} data-testid="button-submit-assign-mentors">
+              Assign {selectedMentors.length} Mentor(s)
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
